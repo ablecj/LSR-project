@@ -4038,7 +4038,7 @@ export function ContactFormSection() {
                 <div className="space-y-2.5">
                   <a
                     href={`mailto:${BROCHURE_CONTACT_INFO.email}`}
-                    className="w-full inline-flex items-center justify-between gap-2 bg-white/10 hover:bg-brand-secondary text-white text-xs font-semibold uppercase tracking-[0.14em] px-4 py-3 border border-white/15 transition-colors duration-300"
+                    className="w-full inline-flex items-center justify-between gap-2 bg-white/10 hover:bg-brand-secondary text-white text-xs font-semibold  tracking-[0.14em] px-4 py-3 border border-white/15 transition-colors duration-300"
                   >
                     <span className="inline-flex items-center gap-2 truncate">
                       <Mail className="w-3.5 h-3.5 text-brand-secondary shrink-0" />

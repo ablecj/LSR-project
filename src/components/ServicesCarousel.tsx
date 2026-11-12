@@ -170,7 +170,7 @@ export function ServicesCarousel() {
               prefersReducedMotion()
                 ? false
                 : {
-                    delay: 4200,
+                    delay: 3000,
                     disableOnInteraction: false,
                     pauseOnMouseEnter: true,
                   }
@@ -188,7 +188,7 @@ export function ServicesCarousel() {
             onResize={() => equalizeSlideHeights()}
             onBreakpoint={() => equalizeSlideHeights()}
             onSlideChangeTransitionEnd={() => equalizeSlideHeights()}
-            className="!overflow-visible"
+            className="!overflow-hiden"
           >
             {MALTA_SERVICES_DATA.map((service) => (
               <SwiperSlide
@@ -204,7 +204,7 @@ export function ServicesCarousel() {
                       ? { height: `${equalizedHeight}px` }
                       : undefined
                   }
-                  className="group h-full bg-white border border-brand-border hover:border-brand-primary transition-all duration-300 flex flex-col justify-between shadow-subtle"
+                  className=" group h-full bg-white border border-brand-border hover:border-brand-primary transition-all duration-300 flex flex-col justify-between shadow-subtle"
                 >
                   <div>
                     {/* Service Visual */}
@@ -238,7 +238,7 @@ export function ServicesCarousel() {
                       <p className="text-sm text-brand-slate leading-relaxed mb-5">
                         {service.shortDescription[locale]}
                       </p>
-
+                    {/*  service heighlights
                       <ul className="space-y-2 border-t border-brand-border pt-4">
                         {service.highlights.slice(0, 3).map((item) => (
                           <li
@@ -249,12 +249,13 @@ export function ServicesCarousel() {
                             <span>{item.value[locale]}</span>
                           </li>
                         ))}
-                      </ul>
+                      </ul> 
+                    */}
                     </div>
                   </div>
 
                   {/* Card Footer Link */}
-                  <div className="px-6 sm:px-7 pb-6 pt-2 mt-auto">
+                  <div className="px-6 sm:px-7 pb-6 pt-2 mt-0">
                     <Link
                       href={`/services/${service.slug}`}
                       className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-brand-primary group-hover:text-brand-secondary transition-colors"

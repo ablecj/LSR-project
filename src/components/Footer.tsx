@@ -13,10 +13,18 @@ export function Footer() {
   return (
     <footer className="relative bg-brand-primary-deep text-white overflow-hidden border-t-2 border-brand-secondary">
       {/* Subtle Oversized Brand Orbital Watermark Inspired by LRS Globe Logo */}
+               <Image
+    src="/images/banner-img/banner-2.webp"
+    alt=""
+    fill
+    sizes="520px"
+    className="object-cover opacity-20"
+  />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-28 -bottom-28 w-[520px] h-[520px] opacity-[0.06]"
       >
+
         <svg viewBox="0 0 400 400" fill="none" className="w-full h-full">
           <circle
             cx="200"

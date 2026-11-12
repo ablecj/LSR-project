@@ -80,9 +80,9 @@ export const BROCHURE_CONTACT_INFO = {
     ml: "LRS മാൾട്ട അഡ്വൈസറി ചേംബർ",
   },
   address: "32A Scots House, South Street, Valletta, VLT1101, Malta",
-  phone: "+356 99980989",
+  phone: "+356 79646807",
   email: "info@lrs-global.com",
-  website: "www.lrs-global.com",
+  website: "lrsimmigration.in",
 };
 
 /**
@@ -98,8 +98,8 @@ export const MALTA_SERVICES_DATA: ServiceData[] = [
     officialName: "The Maltese Citizenship by Merit",
     abbreviation: "MCM",
     category: {
-      en: "PROGRAMME 01 • CITIZENSHIP BY MERIT",
-      ml: "പ്രോഗ്രാം 01 • മെറിറ്റ് അധിഷ്ഠിത പൗരത്വം",
+      en: " CITIZENSHIP BY MERIT",
+      ml: " മെറിറ്റ് അധിഷ്ഠിത പൗരത്വം",
     },
     title: {
       en: "The Maltese Citizenship by Merit",
@@ -357,8 +357,8 @@ export const MALTA_SERVICES_DATA: ServiceData[] = [
     officialName: "Malta Permanent Residence Programme",
     abbreviation: "MPRP",
     category: {
-      en: "PROGRAMME 02 • PERMANENT RESIDENCE",
-      ml: "പ്രോഗ്രാം 02 • സ്ഥിര താമസാനുമതി (MPRP)",
+      en: "PERMANENT RESIDENCE",
+      ml: "സ്ഥിര താമസാനുമതി (MPRP)",
     },
     title: {
       en: "Malta Permanent Residence Programme",
@@ -594,8 +594,8 @@ export const MALTA_SERVICES_DATA: ServiceData[] = [
     officialName: "Malta Digital Nomad Visa",
     abbreviation: "NRP",
     category: {
-      en: "PROGRAMME 03 • DIGITAL NOMAD VISA",
-      ml: "പ്രോഗ്രാം 03 • ഡിജിറ്റൽ നോമാഡ് വിസ (NRP)",
+      en: "DIGITAL NOMAD VISA",
+      ml: "ഡിജിറ്റൽ നോമാഡ് വിസ (NRP)",
     },
     title: {
       en: "Malta Digital Nomad Visa",
@@ -730,8 +730,8 @@ export const MALTA_SERVICES_DATA: ServiceData[] = [
     officialName: "Malta Startup Residence Programme",
     abbreviation: "MSRP",
     category: {
-      en: "PROGRAMME 04 • STARTUP RESIDENCE",
-      ml: "പ്രോഗ്രാം 04 • സ്റ്റാർട്ടപ്പ് റസിഡൻസ്",
+      en: "STARTUP RESIDENCE",
+      ml: "സ്റ്റാർട്ടപ്പ് റസിഡൻസ്",
     },
     title: {
       en: "Malta Startup Residence Programme",
@@ -874,8 +874,8 @@ export const MALTA_SERVICES_DATA: ServiceData[] = [
     officialName: "Global Residence Programme",
     abbreviation: "GRP",
     category: {
-      en: "PROGRAMME 05 • GLOBAL RESIDENCE",
-      ml: "പ്രോഗ്രാം 05 • ഗ്ലോബൽ റസിഡൻസ് (GRP)",
+      en: " GLOBAL RESIDENCE",
+      ml: " ഗ്ലോബൽ റസിഡൻസ് (GRP)",
     },
     title: {
       en: "Global Residence Programme",
@@ -1080,8 +1080,8 @@ export const MALTA_SERVICES_DATA: ServiceData[] = [
     officialName: "The Residence Programme",
     abbreviation: "TRP",
     category: {
-      en: "PROGRAMME 06 • THE RESIDENCE PROGRAMME",
-      ml: "പ്രോഗ്രാം 06 • ദി റസിഡൻസ് പ്രോഗ്രാം (TRP)",
+      en: "THE RESIDENCE PROGRAMME",
+      ml: "ദി റസിഡൻസ് പ്രോഗ്രാം (TRP)",
     },
     title: {
       en: "The Residence Programme",
@@ -1286,8 +1286,8 @@ export const MALTA_SERVICES_DATA: ServiceData[] = [
     officialName: "Real Estate",
     abbreviation: "REAL ESTATE",
     category: {
-      en: "SERVICE 07 • PROPERTY & INVESTMENT",
-      ml: "സേവനം 07 • റിയൽ എസ്റ്റേറ്റ് & പ്രോപ്പർട്ടി",
+      en: "PROPERTY & INVESTMENT",
+      ml: "റിയൽ എസ്റ്റേറ്റ് & പ്രോപ്പർട്ടി",
     },
     title: {
       en: "Real Estate",
@@ -1401,15 +1401,15 @@ export const MALTA_SERVICES_DATA: ServiceData[] = [
   },
 
   // 8. Education
-  {
+  { 
     id: "education",
     // code: "08",
     slug: "education",
     officialName: "Education",
     abbreviation: "EDUCATION",
     category: {
-      en: "SERVICE 08 • EDUCATION CONSULTANCY",
-      ml: "സേവനം 08 • വിദ്യാഭ്യാസ കൺസൾട്ടൻസി",
+      en: "EDUCATION CONSULTANCY",
+      ml: "വിദ്യാഭ്യാസ കൺസൾട്ടൻസി",
     },
     title: {
       en: "Education",
