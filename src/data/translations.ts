@@ -459,7 +459,7 @@
 //       officeLabel: "Valletta Advisory Chambers",
 //       officeValue: "32A Scots House, South Street, Valletta, VLT1101, Malta",
 //       emailTitle: "Advisory Desk Email",
-//       emailValue: "info@lrs-global.com",
+//       emailValue: "gilby@lrs-global.com",
 //       phoneTitle: "Direct Consultation Line",
 //       phoneValue: "+356 79646807",
 //       hoursTitle: "Consultation Hours",
@@ -684,7 +684,7 @@
 //         officeLabel: "Office Address",
 //         officeValue: "32A Scots House, South Street, Valletta, VLT1101, Malta",
 //         emailLabel: "Advisory Email",
-//         emailValue: "info@lrs-global.com",
+//         emailValue: "gilby@lrs-global.com",
 //         phoneLabel: "Direct Telephone",
 //         phoneValue: "+356 99980989",
 //         hoursLabel: "Business Hours",
@@ -773,13 +773,13 @@
 //           errorDescription:
 //             "We encountered a technical issue while transmitting your message. Please try again or reach our advisory desk directly via email or telephone.",
 //           rateLimitedDescription:
-//             "Too many submission attempts were detected from your connection. Please wait a minute before trying again, or email us directly at info@lrs-global.com.",
+//             "Too many submission attempts were detected from your connection. Please wait a minute before trying again, or email us directly at gilby@lrs-global.com.",
 //           configRequiredBadge: "BACKEND DELIVERY ENDPOINT NOT CONFIGURED",
 //           configRequiredTitle: "Direct Email Delivery Service Required",
 //           configRequiredDescription:
 //             "Your inquiry passed all validation checks, but live server-side email or webhook delivery has not been configured in this environment yet. No message was transmitted automatically. You can send your prepared inquiry immediately using your email client below or reach us by phone.",
 //           configRequiredTechnicalNote:
-//             "Administrator note: Configure CONTACT_WEBHOOK_URL or RESEND_API_KEY + CONTACT_RECEIVER_EMAIL in the server environment (.env.local) to enable live form delivery via POST /api/contact.",
+//             "Administrator note: Configure MAIL_HOST, MAIL_PORT, MAIL_USER, MAIL_APP_PASSWORD (or OAuth 2.0), and MAIL_TO in .env.local to enable live email delivery via POST /api/contact.",
 //         },
 //         sidebar: {
 //           eyebrow: "WHAT TO EXPECT",
@@ -921,12 +921,12 @@
 //         "നിങ്ങളുടെ സമയക്രമം, സ്ഥലം അല്ലെങ്കിൽ ആവശ്യമായ സേവനങ്ങളെക്കുറിച്ച് ചുരുക്കത്തിൽ എഴുതുക...",
 //       submitButton: "അപേക്ഷ സമർപ്പിക്കുക",
 //       successMessage:
-//         "നന്ദി! നിങ്ങളുടെ സന്ദേശം ഈ പ്രിവ്യൂവിൽ രേഖപ്പെടുത്തിയിട്ടുണ്ട്. പ്രൊഡക്ഷൻ സൈറ്റിൽ ഇത് നിങ്ങളുടെ ഇമെയിൽ അല്ലെങ്കിൽ സി.ആർ.എം (CRM) സിസ്റ്റവുമായി ബന്ധിപ്പിക്കാവുന്നതാണ്.",
+//         "നിങ്ങളുടെ അന്വേഷണത്തിന് നന്ദി! നിങ്ങളുടെ സന്ദേശം വിജയകരമായി ലഭിച്ചിട്ടുണ്ട്. ഞങ്ങളുടെ അഡ്വൈസറി ടീം വിവരങ്ങൾ പരിശോധിച്ച് ഉടൻ തന്നെ നിങ്ങളെ ബന്ധപ്പെടുന്നതാണ്.",
 //       placeholderContactNotice: "മാൾട്ട & ഗ്ലോബൽ അഡ്വൈസറി ഡെസ്ക് — LRS",
 //       officeLabel: "വലേറ്റ ഓഫീസ് വിലാസം",
 //       officeValue: "32A Scots House, South Street, Valletta, VLT1101, Malta",
 //       emailTitle: "ഇമെയിൽ",
-//       emailValue: "info@lrs-global.com",
+//       emailValue: "gilby@lrs-global.com",
 //       phoneTitle: "ഫോൺ നമ്പർ",
 //       phoneValue: "+356 99980989",
 //       hoursTitle: "പ്രവർത്തന സമയം",
@@ -1151,7 +1151,7 @@
 //         officeLabel: "ഓഫീസ് വിലാസം",
 //         officeValue: "32A Scots House, South Street, Valletta, VLT1101, Malta",
 //         emailLabel: "ഇമെയിൽ വിലാസം",
-//         emailValue: "info@lrs-global.com",
+//         emailValue: "gilby@lrs-global.com",
 //         phoneLabel: "ഫോൺ നമ്പർ",
 //         phoneValue: "+356 99980989",
 //         hoursLabel: "പ്രവർത്തന സമയം",
@@ -1243,7 +1243,7 @@
 //           errorDescription:
 //             "സന്ദേശം അയയ്ക്കുന്നതിൽ സാങ്കേതിക തടസ്സം നേരിട്ടു. ദയവായി വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ താഴെ കാണുന്ന ഇമെയിൽ/ഫോൺ വഴി നേരിട്ട് ബന്ധപ്പെടുക.",
 //           rateLimitedDescription:
-//             "ചുരുങ്ങിയ സമയത്തിനുള്ളിൽ നിരവധി തവണ ശ്രമിച്ചതിനാൽ ദയവായി ഒരു മിനിറ്റിന് ശേഷം വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ info@lrs-global.com എന്ന വിലാസത്തിലേക്ക് ഇമെയിൽ ചെയ്യുക.",
+//             "ചുരുങ്ങിയ സമയത്തിനുള്ളിൽ നിരവധി തവണ ശ്രമിച്ചതിനാൽ ദയവായി ഒരു മിനിറ്റിന് ശേഷം വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ gilby@lrs-global.com എന്ന വിലാസത്തിലേക്ക് ഇമെയിൽ ചെയ്യുക.",
 //           configRequiredBadge: "ബാക്ക്എൻഡ് ഇമെയിൽ സർവീസ് കോൺഫിഗർ ചെയ്യേണ്ടതുണ്ട്",
 //           configRequiredTitle: "സെർവർ ഇമെയിൽ ഡെലിവറി ക്രമീകരണം ആവശ്യമാണ്",
 //           configRequiredDescription:
@@ -1764,7 +1764,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       officeLabel: "Valletta Advisory Chambers",
       officeValue: "32A Scots House, South Street, Valletta, VLT1101, Malta",
       emailTitle: "Advisory Desk Email",
-      emailValue: "info@lrs-global.com",
+      emailValue: "gilby@lrs-global.com",
       phoneTitle: "Direct Consultation Line",
       phoneValue: "+356 79646807",
       hoursTitle: "Consultation Hours",
@@ -1974,7 +1974,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         officeLabel: "Office Address",
         officeValue: "32A Scots House, South Street, Valletta, VLT1101, Malta",
         emailLabel: "Advisory Email",
-        emailValue: "info@lrs-global.com",
+        emailValue: "gilby@lrs-global.com",
         phoneLabel: "Direct Telephone",
         phoneValue: "+356 79646807",
         hoursLabel: "Business Hours",
@@ -2062,13 +2062,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           errorDescription:
             "We encountered a technical issue while transmitting your message. Please try again or reach our advisory desk directly via email or telephone.",
           rateLimitedDescription:
-            "Too many submission attempts were detected from your connection. Please wait a minute before trying again, or email us directly at info@lrs-global.com.",
+            "Too many submission attempts were detected from your connection. Please wait a minute before trying again, or email us directly at gilby@lrs-global.com.",
           configRequiredBadge: "BACKEND DELIVERY ENDPOINT NOT CONFIGURED",
           configRequiredTitle: "Direct Email Delivery Service Required",
           configRequiredDescription:
             "Your inquiry passed all validation checks, but live server-side email or webhook delivery has not been configured in this environment yet. No message was transmitted automatically. You can send your prepared inquiry immediately using your email client below or reach us by phone.",
           configRequiredTechnicalNote:
-            "Administrator note: Configure CONTACT_WEBHOOK_URL or RESEND_API_KEY + CONTACT_RECEIVER_EMAIL in the server environment (.env.local) to enable live form delivery via POST /api/contact.",
+            "Administrator note: Create .env.local (not .env.example) with MAIL_HOST, MAIL_PORT, MAIL_USER, MAIL_APP_PASSWORD, and MAIL_TO, then restart the server.",
         },
         sidebar: {
           eyebrow: "WHAT TO EXPECT",
@@ -2229,7 +2229,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       officeLabel: "വലേറ്റ ഓഫീസ് വിലാസം",
       officeValue: "32A Scots House, South Street, Valletta, VLT1101, Malta",
       emailTitle: "ഇമെയിൽ",
-      emailValue: "info@lrs-global.com",
+      emailValue: "gilby@lrs-global.com",
       phoneTitle: "ഫോൺ നമ്പർ",
       phoneValue: "+356 79646807",
       hoursTitle: "പ്രവർത്തന സമയം",
@@ -2439,7 +2439,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         officeLabel: "ഓഫീസ് വിലാസം",
         officeValue: "32A Scots House, South Street, Valletta, VLT1101, Malta",
         emailLabel: "ഇമെയിൽ വിലാസം",
-        emailValue: "info@lrs-global.com",
+        emailValue: "gilby@lrs-global.com",
         phoneLabel: "ഫോൺ നമ്പർ",
         phoneValue: "+356 79646807",
         hoursLabel: "പ്രവർത്തന സമയം",
@@ -2530,7 +2530,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           errorDescription:
             "സന്ദേശം അയയ്ക്കുന്നതിൽ സാങ്കേതിക തടസ്സം നേരിട്ടു. ദയവായി വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ താഴെ കാണുന്ന ഇമെയിൽ/ഫോൺ വഴി നേരിട്ട് ബന്ധപ്പെടുക.",
           rateLimitedDescription:
-            "ചുരുങ്ങിയ സമയത്തിനുള്ളിൽ നിരവധി തവണ ശ്രമിച്ചതിനാൽ ദയവായി ഒരു മിനിറ്റിന് ശേഷം വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ info@lrs-global.com എന്ന വിലാസത്തിലേക്ക് ഇമെയിൽ ചെയ്യുക.",
+            "ചുരുങ്ങിയ സമയത്തിനുള്ളിൽ നിരവധി തവണ ശ്രമിച്ചതിനാൽ ദയവായി ഒരു മിനിറ്റിന് ശേഷം വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ gilby@lrs-global.com എന്ന വിലാസത്തിലേക്ക് ഇമെയിൽ ചെയ്യുക.",
           configRequiredBadge: "ബാക്ക്എൻഡ് ഇമെയിൽ സർവീസ് കോൺഫിഗർ ചെയ്യേണ്ടതുണ്ട്",
           configRequiredTitle: "സെർവർ ഇമെയിൽ ഡെലിവറി ക്രമീകരണം ആവശ്യമാണ്",
           configRequiredDescription:

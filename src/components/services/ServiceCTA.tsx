@@ -4,11 +4,16 @@
 import React, { useRef, useEffect } from "react";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Mail, Phone, ShieldAlert } from "lucide-react";
-import { BROCHURE_CONTACT_INFO } from "@/data/services";
+import { BROCHURE_CONTACT_INFO, type ServiceData } from "@/data/services";
 import { useLanguage } from "@/context/LanguageContext";
 import { createSectionReveal } from "@/lib/animations";
+import { buildServiceInquiryHref } from "@/lib/contactSubmission";
 
-export function ServiceCTA() {
+interface ServiceCTAProps {
+  service?: Pick<ServiceData, "slug" | "officialName">;
+}
+
+export function ServiceCTA({ service }: ServiceCTAProps) {
   const { locale, t } = useLanguage();
   const sectionRef = useRef<HTMLElement | null>(null);
 
@@ -71,7 +76,7 @@ export function ServiceCTA() {
 
               <div className="flex flex-wrap items-center gap-4">
                 <Link
-                  href="/#contact"
+                  href={service ? buildServiceInquiryHref(service.slug, service.officialName) : "/contact#contact-form"}
                   className="inline-flex items-center gap-3 bg-brand-secondary hover:bg-white hover:text-brand-primary-deep text-white text-xs font-semibold uppercase tracking-[0.16em] px-7 py-4 transition-colors duration-300"
                 >
                   <span>{t.servicesPage.cta.primaryButton}</span>

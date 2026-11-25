@@ -26,6 +26,7 @@ const notoMalayalam = Noto_Sans_Malayalam({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL("https://lrsimmigration.in"),
   title: "LRS — Legal & Relocation Services | Bespoke Cross-Border Counsel & Mobility",
   description:
     "LRS Legal & Relocation Services delivers integrated corporate legal counsel, regulatory compliance, immigration advisory, and executive relocation support.",

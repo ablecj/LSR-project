@@ -85,7 +85,7 @@ export function Footer() {
                 <Globe className="w-4 h-4" />
               </Link>
               <a
-                href="mailto:info@lrs-global.com"
+                href="mailto:gilby@lrs-global.com"
                 aria-label="Email Advisory Desk"
                 className="w-9 h-9 border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-brand-secondary transition-colors"
               >

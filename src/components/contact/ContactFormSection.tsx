@@ -3252,18 +3252,30 @@ import {
   ServerCrash,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { ContactServiceKey } from "@/data/translations";
+import type { ContactServiceKey } from "@/data/translations";
 import { BROCHURE_CONTACT_INFO } from "@/data/services";
 import { createSectionReveal } from "@/lib/animations";
 import {
   CONTACT_SERVICE_KEYS,
-  ContactFormValues,
-  ContactFormErrors,
-  ContactSubmissionStatusCode,
   validateContactForm,
   submitContactInquiry,
   buildDirectMailtoHref,
 } from "@/lib/contactSubmission";
+import type {
+  ContactFormValues,
+  ContactFormErrors,
+  ContactSubmissionStatusCode,
+} from "@/lib/contactSubmission";
+
+// Only fields that participate in validation can be marked as touched.
+// This intentionally excludes honeypot and Turnstile fields.
+type ContactFormField = keyof ContactFormErrors;
+type ContactFormStatus = ContactSubmissionStatusCode | "SUCCESS";
+
+const isContactFormField = (
+  field: keyof ContactFormValues
+): field is ContactFormField =>
+  field !== "websiteUrl" && field !== "turnstileToken";
 
 const INITIAL_VALUES: ContactFormValues = {
   fullName: "",
@@ -3283,13 +3295,18 @@ export function ContactFormSection() {
 
   const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
   const [touched, setTouched] = useState<
-    Partial<Record<keyof Omit<ContactFormValues, "websiteUrl">, boolean>>
+    Partial<Record<ContactFormField, boolean>>
   >({});
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionStatus, setSubmissionStatus] =
-    useState<ContactSubmissionStatusCode | null>(null);
+    useState<ContactFormStatus | null>(null);
+  const [inquiryContext, setInquiryContext] = useState<{
+    sourceFormType: "contact" | "service";
+    serviceName?: string;
+    serviceSlug?: string;
+  }>({ sourceFormType: "contact" });
 
   const copy = t.contactPage.formSection;
 
@@ -3297,15 +3314,27 @@ export function ContactFormSection() {
     createSectionReveal(sectionRef.current);
   }, [locale]);
 
-  // Pre-select service if ?service= query parameter matches a valid service key
+  // Pre-select service and capture service-page source attribution from query parameters
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
       const queryService = params.get("service") as ContactServiceKey | null;
+      const querySource = params.get("source");
+      const queryServiceName = params.get("serviceName")?.trim();
+      const queryServiceSlug = params.get("serviceSlug")?.trim();
+
       if (queryService && CONTACT_SERVICE_KEYS.includes(queryService)) {
         setValues((prev) =>
           prev.service ? prev : { ...prev, service: queryService }
         );
+      }
+
+      if (querySource === "service" && queryServiceName) {
+        setInquiryContext({
+          sourceFormType: "service",
+          serviceName: queryServiceName,
+          serviceSlug: queryServiceSlug || undefined,
+        });
       }
     } catch {
       // Safe no-op if window is unavailable
@@ -3320,7 +3349,7 @@ export function ContactFormSection() {
       setErrors(allErrors);
     } else {
       const nextErrors: ContactFormErrors = {};
-      (Object.keys(touched) as Array<keyof typeof touched>).forEach((key) => {
+      (Object.keys(touched) as ContactFormField[]).forEach((key) => {
         if (touched[key] && allErrors[key]) {
           nextErrors[key] = allErrors[key];
         }
@@ -3340,22 +3369,20 @@ export function ContactFormSection() {
       setSubmissionStatus(null);
     }
 
-    if (hasAttemptedSubmit || (field !== "websiteUrl" && touched[field as keyof Omit<ContactFormValues, "websiteUrl">])) {
+    if (hasAttemptedSubmit || (isContactFormField(field) && touched[field])) {
       const nextAllErrors = validateContactForm(nextValues, copy.validation);
       if (hasAttemptedSubmit) {
         setErrors(nextAllErrors);
-      } else if (field !== "websiteUrl") {
+      } else if (isContactFormField(field)) {
         setErrors((prev) => ({
           ...prev,
-          [field]: nextAllErrors[field as keyof ContactFormErrors],
+          [field]: nextAllErrors[field],
         }));
       }
     }
   };
 
-  const handleFieldBlur = (
-    field: keyof Omit<ContactFormValues, "websiteUrl">
-  ) => {
+  const handleFieldBlur = (field: ContactFormField) => {
     setTouched((prev) => ({ ...prev, [field]: true }));
     const nextAllErrors = validateContactForm(values, copy.validation);
     setErrors((prev) => ({
@@ -3379,9 +3406,18 @@ export function ContactFormSection() {
     setIsSubmitting(true);
     setSubmissionStatus(null);
 
-    const result = await submitContactInquiry(values, locale);
+    const result = await submitContactInquiry(values, locale, inquiryContext);
     setIsSubmitting(false);
-    setSubmissionStatus(result.code);
+    // The result's `ok` flag is the authoritative success discriminator.
+    setSubmissionStatus(result.ok ? "SUCCESS" : result.code);
+
+    // Reset form state only after confirmed business notification success
+    if (result.ok) {
+      setValues(INITIAL_VALUES);
+      setTouched({});
+      setErrors({});
+      setHasAttemptedSubmit(false);
+    }
 
     setTimeout(() => {
       statusBannerRef.current?.focus();
@@ -3578,7 +3614,9 @@ export function ContactFormSection() {
                   {(submissionStatus === "SERVER_ERROR" ||
                     submissionStatus === "NETWORK_ERROR" ||
                     submissionStatus === "RATE_LIMITED" ||
-                    submissionStatus === "VALIDATION_ERROR") && (
+                    submissionStatus === "VALIDATION_ERROR" ||
+                    submissionStatus === "FORBIDDEN_ORIGIN" ||
+                    submissionStatus === "TURNSTILE_FAILED") && (
                     <div
                       ref={statusBannerRef}
                       tabIndex={-1}

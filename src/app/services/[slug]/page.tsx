@@ -71,7 +71,7 @@ export default async function ServiceDetailPage({
       <ServiceDetailHero service={service} />
       <ServiceContent service={service} />
       <RelatedServices services={relatedServices} />
-      <ServiceCTA />
+      <ServiceCTA service={service} />
       <Footer />
     </main>
   );
