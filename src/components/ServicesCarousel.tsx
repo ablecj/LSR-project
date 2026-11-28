@@ -6,7 +6,12 @@ import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Keyboard, A11y } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
-import { ArrowUpRight, ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+} from "lucide-react";
 import "swiper/css";
 
 import { MALTA_SERVICES_DATA } from "@/data/services";
@@ -30,10 +35,10 @@ export function ServicesCarousel() {
     if (!container) return;
 
     const slides = Array.from(
-      container.querySelectorAll<HTMLElement>(".swiper-slide")
+      container.querySelectorAll<HTMLElement>(".swiper-slide"),
     );
     const cards = Array.from(
-      container.querySelectorAll<HTMLElement>("[data-service-card]")
+      container.querySelectorAll<HTMLElement>("[data-service-card]"),
     );
 
     if (!cards.length) return;
@@ -194,7 +199,9 @@ export function ServicesCarousel() {
               <SwiperSlide
                 key={service.id}
                 style={
-                  equalizedHeight ? { height: `${equalizedHeight}px` } : undefined
+                  equalizedHeight
+                    ? { height: `${equalizedHeight}px` }
+                    : undefined
                 }
               >
                 <article
@@ -235,10 +242,12 @@ export function ServicesCarousel() {
                           {service.title[locale]}
                         </Link>
                       </h3>
-                      <p className="text-sm text-brand-slate leading-relaxed mb-5">
-                        {service.shortDescription[locale]}
-                      </p>
-                    {/*  service heighlights
+                      {service.shortDescription?.[locale] && (
+                        <p className="text-sm text-brand-slate leading-relaxed mb-5">
+                          {service.shortDescription[locale]}
+                        </p>
+                      )}
+                      {/*  service heighlights
                       <ul className="space-y-2 border-t border-brand-border pt-4">
                         {service.highlights.slice(0, 3).map((item) => (
                           <li
