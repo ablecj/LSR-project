@@ -170,8 +170,6 @@
 //   );
 // }
 
-
-
 // new code
 
 // "use client";
@@ -352,7 +350,6 @@
 //   );
 // }
 
-
 // src/components/services/ServiceCard.tsx
 // src/components/services/ServiceCard.tsx
 "use client";
@@ -471,15 +468,18 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
             )}
 
             {/* Brochure Short Description */}
-            <p className="text-base text-brand-ink/90 font-medium leading-relaxed mb-3">
-              {service.shortDescription[locale]}
-            </p>
+            {service.shortDescription?.[locale] && (
+              <p className="text-base text-brand-ink/90 font-medium leading-relaxed mb-3">
+                {service.shortDescription[locale]}
+              </p>
+            )}
 
             {/* Supporting Editorial Context */}
-            <p className="text-sm text-brand-slate leading-relaxed mb-7">
-              {service.introduction[locale]}
-            </p>
-
+            {service.introduction?.[locale] && (
+              <p className="text-sm text-brand-slate leading-relaxed mb-7">
+                {service.introduction[locale]}
+              </p>
+            )}
             {/* Key Programme Parameters Grid */}
             {!isCitizenshipByMerit &&
               service.highlights &&

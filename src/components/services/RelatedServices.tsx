@@ -92,9 +92,11 @@ export function RelatedServices({ services }: RelatedServicesProps) {
                       {item.title[locale]}
                     </Link>
                   </h3>
-                  <p className="text-sm text-brand-slate leading-relaxed">
-                    {item.shortDescription[locale]}
-                  </p>
+                  {item.shortDescription?.[locale] && (
+                    <p className="text-sm text-brand-slate leading-relaxed">
+                      {item.shortDescription[locale]}
+                    </p>
+                  )}
                 </div>
               </div>
 
