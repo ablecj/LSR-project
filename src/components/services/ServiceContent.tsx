@@ -2102,7 +2102,6 @@ export function ServiceContent({ service }: ServiceContentProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Structured Programme Content */}
           <div className="lg:col-span-8 space-y-16">
-
             {/* 1. Editorial Introduction Header & Programme Summary */}
             {hasIntroHeader && (
               <div
@@ -2239,112 +2238,109 @@ export function ServiceContent({ service }: ServiceContentProps) {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Eligibility Column */}
-                  {service.eligibility &&
-                    service.eligibility.length > 0 && (
-                      <div
-                        className={`bg-white border border-brand-border p-6 sm:p-8 shadow-subtle ${
-                          isSingleEligibilityCard ? "md:col-span-2" : ""
-                        }`}
-                      >
-                        <div className="flex items-center gap-3 pb-4 mb-5 border-b border-brand-border">
-                          <div className="w-9 h-9 bg-brand-secondary-light text-brand-primary flex items-center justify-center shrink-0">
-                            <ShieldCheck className="w-4 h-4" />
-                          </div>
-
-                          <h3 className="font-display text-xl text-brand-ink">
-                            {service.eligibilityHeading
-                              ? service.eligibilityHeading[locale]
-                              : t.servicesPage.detail.eligibilityHeadline}
-                          </h3>
+                  {service.eligibility && service.eligibility.length > 0 && (
+                    <div
+                      className={`bg-white border border-brand-border p-6 sm:p-8 shadow-subtle ${
+                        isSingleEligibilityCard ? "md:col-span-2" : ""
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 pb-4 mb-5 border-b border-brand-border">
+                        <div className="w-9 h-9 bg-brand-secondary-light text-brand-primary flex items-center justify-center shrink-0">
+                          <ShieldCheck className="w-4 h-4" />
                         </div>
 
-                        <ul
-                          className={
-                            isSingleEligibilityCard
-                              ? "grid grid-cols-1 sm:grid-cols-2 gap-3.5"
-                              : "space-y-3.5"
-                          }
-                        >
-                          {service.eligibility.map((item) => (
-                            <li
-                              key={item.en}
-                              className="flex items-start gap-3 text-sm text-brand-ink/90 leading-relaxed"
-                            >
-                              <CheckCircle2 className="w-4 h-4 text-brand-secondary shrink-0 mt-1" />
-                              <span>{item[locale]}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        <h3 className="font-display text-xl text-brand-ink">
+                          {service.eligibilityHeading
+                            ? service.eligibilityHeading[locale]
+                            : t.servicesPage.detail.eligibilityHeadline}
+                        </h3>
                       </div>
-                    )}
+
+                      <ul
+                        className={
+                          isSingleEligibilityCard
+                            ? "grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+                            : "space-y-3.5"
+                        }
+                      >
+                        {service.eligibility.map((item) => (
+                          <li
+                            key={item.en}
+                            className="flex items-start gap-3 text-sm text-brand-ink/90 leading-relaxed"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-brand-secondary shrink-0 mt-1" />
+                            <span>{item[locale]}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
                   {/* Tax Benefits Column */}
-                  {service.taxBenefits &&
-                    service.taxBenefits.length > 0 && (
-                      <div className="bg-brand-primary-deep text-white border border-brand-primary-deep p-6 sm:p-8 shadow-subtle">
-                        <div className="flex items-center gap-3 pb-4 mb-5 border-b border-white/15">
-                          <div className="w-9 h-9 bg-white/10 text-brand-secondary flex items-center justify-center shrink-0">
-                            <Landmark className="w-4 h-4" />
-                          </div>
-
-                          <h3 className="font-display text-xl text-white">
-                            {service.taxHeading
-                              ? service.taxHeading[locale]
-                              : "Tax Treatment"}
-                          </h3>
+                  {service.taxBenefits && service.taxBenefits.length > 0 && (
+                    <div className="bg-brand-primary-deep text-white border border-brand-primary-deep p-6 sm:p-8 shadow-subtle">
+                      <div className="flex items-center gap-3 pb-4 mb-5 border-b border-white/15">
+                        <div className="w-9 h-9 bg-white/10 text-brand-secondary flex items-center justify-center shrink-0">
+                          <Landmark className="w-4 h-4" />
                         </div>
 
-                        <ul className="space-y-3.5">
-                          {service.taxBenefits.map((item) => (
-                            <li
-                              key={item.en}
-                              className="flex items-start gap-3 text-sm text-white/90 leading-relaxed"
-                            >
-                              <CheckCircle2 className="w-4 h-4 text-brand-secondary shrink-0 mt-1" />
-                              <span>{item[locale]}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        <h3 className="font-display text-xl text-white">
+                          {service.taxHeading
+                            ? service.taxHeading[locale]
+                            : "Tax Treatment"}
+                        </h3>
                       </div>
-                    )}
+
+                      <ul className="space-y-3.5">
+                        {service.taxBenefits.map((item) => (
+                          <li
+                            key={item.en}
+                            className="flex items-start gap-3 text-sm text-white/90 leading-relaxed"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-brand-secondary shrink-0 mt-1" />
+                            <span>{item[locale]}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
                   {/* Programme Conditions / Obligations Column */}
-                  {service.conditions &&
-                    service.conditions.length > 0 && (
-                      <div
-                        className={`bg-brand-surface-muted border border-brand-border p-6 sm:p-8 shadow-subtle ${
-                          service.taxBenefits ? "md:col-span-2" : ""
-                        }`}
-                      >
-                        <div className="flex items-center gap-3 pb-4 mb-5 border-b border-brand-border">
-                          <div className="w-9 h-9 bg-white border border-brand-border text-brand-primary flex items-center justify-center shrink-0">
-                            <FileCheck2 className="w-4 h-4" />
-                          </div>
-
-                          <h3 className="font-display text-xl text-brand-ink">
-                            {service.conditionsHeading
-                              ? service.conditionsHeading[locale]
-                              : "Programme Conditions"}
-                          </h3>
+                  {service.conditions && service.conditions.length > 0 && (
+                    <div
+                      className={`bg-brand-surface-muted border border-brand-border p-6 sm:p-8 shadow-subtle ${
+                        service.taxBenefits ? "md:col-span-2" : ""
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 pb-4 mb-5 border-b border-brand-border">
+                        <div className="w-9 h-9 bg-white border border-brand-border text-brand-primary flex items-center justify-center shrink-0">
+                          <FileCheck2 className="w-4 h-4" />
                         </div>
 
-                        <ul
-                          className={`grid grid-cols-1 ${
-                            service.taxBenefits ? "sm:grid-cols-3" : ""
-                          } gap-3.5`}
-                        >
-                          {service.conditions.map((item) => (
-                            <li
-                              key={item.en}
-                              className="flex items-start gap-3 text-sm text-brand-ink/90 leading-relaxed"
-                            >
-                              <CheckCircle2 className="w-4 h-4 text-brand-secondary shrink-0 mt-1" />
-                              <span>{item[locale]}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        <h3 className="font-display text-xl text-brand-ink">
+                          {service.conditionsHeading
+                            ? service.conditionsHeading[locale]
+                            : "Programme Conditions"}
+                        </h3>
                       </div>
-                    )}
+
+                      <ul
+                        className={`grid grid-cols-1 ${
+                          service.taxBenefits ? "sm:grid-cols-3" : ""
+                        } gap-3.5`}
+                      >
+                        {service.conditions.map((item) => (
+                          <li
+                            key={item.en}
+                            className="flex items-start gap-3 text-sm text-brand-ink/90 leading-relaxed"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-brand-secondary shrink-0 mt-1" />
+                            <span>{item[locale]}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -2465,49 +2461,48 @@ export function ServiceContent({ service }: ServiceContentProps) {
             )}
 
             {/* 6. Eligible Candidate Profiles */}
-            {service.eligibleProfiles &&
-              service.eligibleProfiles.length > 0 && (
-                <div
-                  data-detail-block
-                  className="border-t border-brand-border pt-12"
-                >
-                  <div className="inline-flex items-center gap-3 mb-4">
-                    <span className="w-8 h-[2px] bg-brand-secondary" />
+            {service.eligibleProfiles && service.eligibleProfiles.length > 0 && (
+              <div
+                data-detail-block
+                className="border-t border-brand-border pt-12"
+              >
+                <div className="inline-flex items-center gap-3 mb-4">
+                  <span className="w-8 h-[2px] bg-brand-secondary" />
 
-                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
-                      {service.profilesSectionLabel
-                        ? service.profilesSectionLabel[locale]
-                        : t.servicesPage.detail.profilesSectionLabel}
-                    </span>
-                  </div>
-
-                  <h2 className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-8">
-                    {service.profilesHeadline
-                      ? service.profilesHeadline[locale]
-                      : t.servicesPage.detail.profilesHeadline}
-                  </h2>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                    {service.eligibleProfiles.map((profile) => {
-                      const IconComponent =
-                        PROFILE_ICON_MAP[profile.iconKey] || ShieldCheck;
-
-                      return (
-                        <div
-                          key={profile.id}
-                          className="bg-brand-primary text-white p-5 flex flex-col items-start justify-between border border-brand-primary-dark hover:bg-brand-secondary transition-colors duration-300"
-                        >
-                          <IconComponent className="w-6 h-6 text-brand-secondary-light mb-4" />
-
-                          <span className="text-sm font-semibold leading-snug">
-                            {profile.label[locale]}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
+                    {service.profilesSectionLabel
+                      ? service.profilesSectionLabel[locale]
+                      : t.servicesPage.detail.profilesSectionLabel}
+                  </span>
                 </div>
-              )}
+
+                <h2 className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-8">
+                  {service.profilesHeadline
+                    ? service.profilesHeadline[locale]
+                    : t.servicesPage.detail.profilesHeadline}
+                </h2>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                  {service.eligibleProfiles.map((profile) => {
+                    const IconComponent =
+                      PROFILE_ICON_MAP[profile.iconKey] || ShieldCheck;
+
+                    return (
+                      <div
+                        key={profile.id}
+                        className="bg-brand-primary text-white p-5 flex flex-col items-start justify-between border border-brand-primary-dark hover:bg-brand-secondary transition-colors duration-300"
+                      >
+                        <IconComponent className="w-6 h-6 text-brand-secondary-light mb-4" />
+
+                        <span className="text-sm font-semibold leading-snug">
+                          {profile.label[locale]}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* 7. Relevant Supporting Visual Content */}
             <div
@@ -2594,7 +2589,6 @@ export function ServiceContent({ service }: ServiceContentProps) {
 
           {/* Right Column: Sticky Consultation & Programme Switcher Sidebar */}
           <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-
             {/* Primary Consultation Card */}
             <div className="bg-brand-primary-deep text-white p-7 sm:p-8 border border-brand-primary-deep shadow-elevated">
               <h3 className="font-display text-2xl text-white leading-snug mb-3">
@@ -2613,9 +2607,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
                   )}
                   className="w-full inline-flex items-center justify-center gap-2.5 bg-brand-secondary hover:bg-white hover:text-brand-primary-deep text-white text-xs font-semibold uppercase tracking-[0.15em] px-5 py-4 transition-colors duration-300"
                 >
-                  <span>
-                    {t.servicesPage.detail.sidebarPrimaryCta}
-                  </span>
+                  <span>{t.servicesPage.detail.sidebarPrimaryCta}</span>
 
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
@@ -2628,9 +2620,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
                 >
                   <Mail className="w-3.5 h-3.5 text-brand-secondary" />
 
-                  <span>
-                    {t.servicesPage.detail.sidebarSecondaryCta}
-                  </span>
+                  <span>{t.servicesPage.detail.sidebarSecondaryCta}</span>
                 </a>
               </div>
 
@@ -2677,9 +2667,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
                             : "bg-white border-brand-border text-brand-ink hover:border-brand-primary"
                         }`}
                       >
-                        <span className="truncate">
-                          {item.title[locale]}
-                        </span>
+                        <span className="truncate">{item.title[locale]}</span>
 
                         <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-brand-secondary" />
                       </Link>
