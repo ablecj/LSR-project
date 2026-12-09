@@ -144,7 +144,7 @@ import { ArrowUpRight, ShieldCheck, Compass, Scale } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/context/LanguageContext";
-import { createSectionReveal } from "@/lib/animations";
+import { createSectionReveal, prefersReducedMotion } from "@/lib/animations";
 import { ABOUT_STATS } from "@/data/siteContent";
 
 if (typeof window !== "undefined") {
@@ -161,13 +161,19 @@ export function AboutSection() {
   }, []);
 
   // GSAP Odometer & Roll-Up Animation
+  // Runs for everyone, including prefers-reduced-motion users (shorter, no
+  // fade/slide): the count-up is the content, and skipping it left the digits
+  // frozen on a misaligned frame.
   useEffect(() => {
     const container = statsContainerRef.current;
     if (!container) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const reduced = prefersReducedMotion();
+    const scrollTrigger = () => ({
+      trigger: container,
+      start: "top 80%",
+      once: true,
+    });
 
     const ctx = gsap.context(() => {
       const reels = container.querySelectorAll<HTMLElement>(
@@ -177,52 +183,33 @@ export function AboutSection() {
         "[data-odometer-counter]"
       );
 
-      if (prefersReducedMotion) {
-        reels.forEach((reel) => {
-          const targetDigit = Number(reel.dataset.targetDigit || "0");
-          gsap.set(reel, { yPercent: -(targetDigit * (100 / 11)) });
-        });
-        counters.forEach((el) => {
-          el.textContent = el.dataset.targetValue || "0";
-        });
-        return;
-      }
-
-      // 1. Vertical Odometer Digit Drum Roll
+      // 1. Vertical odometer drum roll.
+      // Each reel stacks 0-9 twice (20 cells, 5% of the reel each) and rolls one
+      // full turn plus the target digit, so every digit visibly moves, even a 0.
       reels.forEach((reel, idx) => {
-        const targetDigit = Number(reel.dataset.targetDigit || "0");
-        // Each reel has 11 stacked cells (0,1,2,3,4,5,6,7,8,9,targetDigit)
-        // or 10 cells (0..9) where index === targetDigit
+        const targetDigit = Number(reel.dataset.targetDigit) || 0;
         gsap.fromTo(
           reel,
           { yPercent: 0 },
           {
-            yPercent: -(targetDigit * 10),
-            duration: 1.8 + idx * 0.15,
+            yPercent: -(10 + targetDigit) * 5,
+            duration: reduced ? 1.2 : 1.8 + idx * 0.15,
             ease: "power3.out",
-            scrollTrigger: {
-              trigger: container,
-              start: "top 85%",
-              once: true,
-            },
+            scrollTrigger: scrollTrigger(),
           }
         );
       });
 
-      // 2. Smooth GSAP Counter Interpolation (Accessibility & Fallback)
+      // 2. Numeric counter for screen readers.
       counters.forEach((counterEl) => {
-        const endVal = Number(counterEl.dataset.targetValue || "0");
+        const endVal = Number(counterEl.dataset.targetValue) || 0;
         const state = { val: 0 };
 
         gsap.to(state, {
           val: endVal,
-          duration: 2,
+          duration: reduced ? 1.2 : 2,
           ease: "power3.out",
-          scrollTrigger: {
-            trigger: container,
-            start: "top 85%",
-            once: true,
-          },
+          scrollTrigger: scrollTrigger(),
           onUpdate: () => {
             counterEl.textContent = Math.round(state.val).toString();
           },
@@ -288,9 +275,9 @@ export function AboutSection() {
                             data-target-digit={digit}
                             className="flex flex-col will-change-transform"
                           >
-                            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
+                            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((num, cellIdx) => (
                               <span
-                                key={num}
+                                key={cellIdx}
                                 className="h-[1.05em] leading-[1.05em] block text-center"
                               >
                                 {num}

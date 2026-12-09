@@ -9,6 +9,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
+    // Web fonts (display: swap) reflow text after hydration; re-measure so
+    // scroll-trigger start points are not stale on slower live connections.
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
