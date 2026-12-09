@@ -261,7 +261,7 @@ export function AboutSection() {
 
                   {/* Odometer Number Display */}
                   <div
-                    className="font-display text-[clamp(2.75rem,4.5vw,4.25rem)] font-semibold text-brand-primary leading-none tracking-tight flex items-baseline select-none mb-3"
+                    className="font-display text-[clamp(2.75rem,4.5vw,4.25rem)] font-semibold text-brand-primary leading-none tracking-tight flex items-baseline select-none mb-3 lining-nums"
                     aria-label={`${stat.value}${stat.suffix} ${stat.label}`}
                   >
                     <div className="inline-flex items-baseline overflow-hidden h-[1.05em] leading-[1.05em]">

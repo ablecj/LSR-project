@@ -5,8 +5,15 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+/**
+ * Site-wide switch. `false`: every GSAP animation plays for everyone, even when
+ * the OS has "animations off" (Windows "Show animations", Android "Remove
+ * animations", iOS "Reduce Motion"). Set `true` to skip them for those visitors.
+ */
+const RESPECT_REDUCED_MOTION = false;
+
 export function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined") return false;
+  if (!RESPECT_REDUCED_MOTION || typeof window === "undefined") return false;
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
@@ -54,7 +61,15 @@ export function createSectionReveal(
       });
 
     ScrollTrigger.batch(elements, {
-      start: "top 88%",
+      // "top 88%", but never past the end of the page: footer elements can't reach
+      // 88% of the viewport, so they trigger once scrolled to the bottom instead.
+      // (Not clamp(): that pins start at 0 and in-view-at-load elements never fire.)
+      start: (self) => {
+        const el = self.trigger as HTMLElement;
+        const natural =
+          el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.88;
+        return Math.min(natural, ScrollTrigger.maxScroll(window) - 2);
+      },
       onEnter: reveal,
       // Page reloaded below the element: reveal it when scrolling back up.
       onEnterBack: reveal,

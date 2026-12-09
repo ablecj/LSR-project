@@ -168,7 +168,7 @@ export function TeamSection() {
         </div>
 
         {/* Slider */}
-        <div className="team-slider relative">
+        <div data-animate="fade-up" className="team-slider relative">
           <Swiper
             modules={[Navigation, Pagination, A11y, Autoplay]}
             onSwiper={(swiper) => {

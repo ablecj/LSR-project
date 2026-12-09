@@ -1,17 +1,25 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Linkedin, Globe, Mail, Phone, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { MALTA_SERVICES_DATA } from "@/data/services";
+import { createSectionReveal } from "@/lib/animations";
 
 export function Footer() {
   const { locale, t } = useLanguage();
+  const footerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    createSectionReveal(footerRef.current);
+  }, [locale]);
 
   return (
-    <footer className="relative bg-brand-primary-deep text-white overflow-hidden border-t-2 border-brand-secondary">
+    <footer
+      ref={footerRef}
+      className="relative bg-brand-primary-deep text-white overflow-hidden border-t-2 border-brand-secondary">
       {/* Subtle Oversized Brand Orbital Watermark Inspired by LRS Globe Logo */}
                <Image
     src="/images/banner-img/banner-2.webp"
@@ -56,7 +64,7 @@ export function Footer() {
       <div className="relative z-10 max-w-editorial mx-auto px-6 lg:px-12 pt-20 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/15">
           {/* Column 1: Brand Identity */}
-          <div className="lg:col-span-4">
+          <div data-animate="fade-up" className="lg:col-span-4">
             <Link href="/" className="inline-block mb-6">
               <Image
                 src="/images/lrs-logo-light.png"
@@ -95,7 +103,7 @@ export function Footer() {
           </div>
 
           {/* Column 2: Navigation */}
-          <div className="lg:col-span-2">
+          <div data-animate="fade-up" className="lg:col-span-2">
             <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-secondary mb-5">
               {t.footer.navigationHeading}
             </h3>
@@ -129,7 +137,7 @@ export function Footer() {
           </div>
 
           {/* Column 3: Practice Areas / Malta Programmes */}
-          <div className="lg:col-span-3">
+          <div data-animate="fade-up" className="lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-secondary mb-5">
               {t.footer.practiceHeading}
             </h3>
@@ -148,7 +156,7 @@ export function Footer() {
           </div>
 
           {/* Column 4: Contact Coordinates */}
-          <div className="lg:col-span-3">
+          <div data-animate="fade-up" className="lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-secondary mb-4">
               {t.footer.contactHeading}
             </h3>
@@ -191,7 +199,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal & Copyright Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/60">
+        <div data-animate="fade-up" className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/60">
           <p>{t.footer.copyright}</p>
           <div className="flex items-center gap-6">
             <Link href="/contact" className="hover:text-white transition-colors">

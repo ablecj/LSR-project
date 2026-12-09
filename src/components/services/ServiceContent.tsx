@@ -2590,7 +2590,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
           {/* Right Column: Sticky Consultation & Programme Switcher Sidebar */}
           <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
             {/* Primary Consultation Card */}
-            <div className="bg-brand-primary-deep text-white p-7 sm:p-8 border border-brand-primary-deep shadow-elevated">
+            <div data-detail-block className="bg-brand-primary-deep text-white p-7 sm:p-8 border border-brand-primary-deep shadow-elevated">
               <h3 className="font-display text-2xl text-white leading-snug mb-3">
                 {t.servicesPage.detail.sidebarCardTitle}
               </h3>
@@ -2647,7 +2647,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
             </div>
 
             {/* Quick Programme Directory Index */}
-            <div className="bg-brand-surface-muted border border-brand-border p-6">
+            <div data-detail-block className="bg-brand-surface-muted border border-brand-border p-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-primary mb-4">
                 {t.servicesPage.collection.sectionLabel}
               </p>
