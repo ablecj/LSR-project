@@ -9,6 +9,9 @@ if (typeof window !== "undefined") {
  * Site-wide switch. `false`: every GSAP animation plays for everyone, even when
  * the OS has "animations off" (Windows "Show animations", Android "Remove
  * animations", iOS "Reduce Motion"). Set `true` to skip them for those visitors.
+ * If you do, also add `and (prefers-reduced-motion: no-preference)` to the
+ * no-flash rule in globals.css, or the hero text they skip waits for its 3s
+ * failsafe.
  */
 const RESPECT_REDUCED_MOTION = false;
 
@@ -42,7 +45,11 @@ export function createSectionReveal(
     }
   });
 
-  const elements = gsap.utils.toArray<HTMLElement>(container.querySelectorAll(selector));
+  // Outermost targets only: a target inside another already moves with it, and
+  // animating both doubles the travel and the delay.
+  const elements = gsap.utils
+    .toArray<HTMLElement>(container.querySelectorAll(selector))
+    .filter((el) => !el.parentElement?.closest(selector));
   if (!elements.length) return;
 
   const reduced = prefersReducedMotion();
@@ -58,6 +65,9 @@ export function createSectionReveal(
         stagger: reduced ? 0 : 0.12,
         ease: "power3.out",
         overwrite: true,
+        // Drop the finished transform: it would leave a stacking context and a
+        // containing block for fixed-position children on every revealed element.
+        clearProps: "transform",
       });
 
     ScrollTrigger.batch(elements, {

@@ -95,11 +95,11 @@ export function ContactIntro() {
             </p>
 
             {/* Verified Advisory Coordinates Block */}
-            <div
-              data-animate="fade-up"
-              className="border-t border-brand-border pt-7"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div className="border-t border-brand-border pt-7">
+              <div
+                data-animate="fade-up"
+                className="flex flex-wrap items-center justify-between gap-3 mb-6"
+              >
                 <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-primary">
                   {intro.coordinatesHeading}
                 </h3>
@@ -110,7 +110,7 @@ export function ContactIntro() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Office Address */}
-                <div className="bg-brand-surface-muted border border-brand-border p-5 flex items-start gap-4">
+                <div data-animate="fade-up" className="bg-brand-surface-muted border border-brand-border p-5 flex items-start gap-4">
                   <div className="w-9 h-9 bg-white border border-brand-border flex items-center justify-center text-brand-primary shrink-0">
                     <MapPin className="w-4 h-4 text-brand-secondary" />
                   </div>
@@ -125,7 +125,7 @@ export function ContactIntro() {
                 </div>
 
                 {/* Direct Email */}
-                <div className="bg-brand-surface-muted border border-brand-border p-5 flex items-start gap-4">
+                <div data-animate="fade-up" className="bg-brand-surface-muted border border-brand-border p-5 flex items-start gap-4">
                   <div className="w-9 h-9 bg-white border border-brand-border flex items-center justify-center text-brand-primary shrink-0">
                     <Mail className="w-4 h-4 text-brand-secondary" />
                   </div>
@@ -143,7 +143,7 @@ export function ContactIntro() {
                 </div>
 
                 {/* Direct Telephone */}
-                <div className="bg-brand-surface-muted border border-brand-border p-5 flex items-start gap-4">
+                <div data-animate="fade-up" className="bg-brand-surface-muted border border-brand-border p-5 flex items-start gap-4">
                   <div className="w-9 h-9 bg-white border border-brand-border flex items-center justify-center text-brand-primary shrink-0">
                     <Phone className="w-4 h-4 text-brand-secondary" />
                   </div>
@@ -161,7 +161,7 @@ export function ContactIntro() {
                 </div>
 
                 {/* Business Hours */}
-                <div className="bg-brand-surface-muted border border-brand-border p-5 flex items-start gap-4">
+                <div data-animate="fade-up" className="bg-brand-surface-muted border border-brand-border p-5 flex items-start gap-4">
                   <div className="w-9 h-9 bg-white border border-brand-border flex items-center justify-center text-brand-primary shrink-0">
                     <Clock className="w-4 h-4 text-brand-secondary" />
                   </div>

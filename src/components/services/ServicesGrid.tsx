@@ -2,51 +2,17 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MALTA_SERVICES_DATA } from "@/data/services";
 import { useLanguage } from "@/context/LanguageContext";
-import { createSectionReveal, prefersReducedMotion } from "@/lib/animations";
+import { createSectionReveal } from "@/lib/animations";
 import { ServiceCard } from "./ServiceCard";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 export function ServicesGrid() {
   const { locale, t } = useLanguage();
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const container = sectionRef.current;
-    if (!container) return;
-
-    createSectionReveal(container);
-
-    if (prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      const rows = container.querySelectorAll("[data-service-row]");
-      rows.forEach((row) => {
-        gsap.fromTo(
-          row,
-          { y: 40, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.9,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: row,
-              start: "top 84%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-      });
-    }, container);
-
-    return () => ctx.revert();
+    createSectionReveal(sectionRef.current);
   }, [locale]);
 
   return (

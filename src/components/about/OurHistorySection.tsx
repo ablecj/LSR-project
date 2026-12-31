@@ -2,51 +2,18 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HISTORY_MILESTONES } from "@/data/siteContent";
 import { useLanguage } from "@/context/LanguageContext";
-import { createSectionReveal, prefersReducedMotion } from "@/lib/animations";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
+import { createSectionReveal } from "@/lib/animations";
 
 export function OurHistorySection() {
   const { locale, t } = useLanguage();
   const sectionRef = useRef<HTMLElement | null>(null);
 
+  // Each milestone reveals as it reaches the viewport, not all at once when the
+  // timeline's top does.
   useEffect(() => {
-    const container = sectionRef.current;
-    if (!container) return;
-
-    createSectionReveal(container);
-
-    if (prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      const cards = container.querySelectorAll("[data-history-card]");
-      if (cards.length) {
-        gsap.fromTo(
-          cards,
-          { y: 32, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.85,
-            stagger: 0.15,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: container.querySelector("[data-history-timeline]"),
-              start: "top 80%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-      }
-    }, container);
-
-    return () => ctx.revert();
+    createSectionReveal(sectionRef.current);
   }, [locale]);
 
   return (
@@ -89,10 +56,7 @@ export function OurHistorySection() {
         </div>
 
         {/* Responsive Timeline: Vertical on Mobile, Alternating Editorial Grid on Desktop */}
-        <div
-          data-history-timeline
-          className="relative pl-6 sm:pl-8 lg:pl-0"
-        >
+        <div className="relative pl-6 sm:pl-8 lg:pl-0">
           {/* Vertical Spine Line */}
           <div
             aria-hidden="true"
@@ -105,7 +69,7 @@ export function OurHistorySection() {
               return (
                 <div
                   key={milestone.id}
-                  data-history-card
+                  data-animate="fade-up"
                   className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start"
                 >
                   {/* Timeline Node Marker */}

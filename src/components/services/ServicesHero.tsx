@@ -75,7 +75,7 @@ export function ServicesHero() {
     <section
       ref={heroRef}
       aria-label={t.servicesPage.hero.title}
-      className="relative w-full h-[52vh] min-h-[440px] max-h-[600px] bg-brand-primary-deep text-white overflow-hidden flex items-end border-b border-brand-border"
+      className="relative w-full min-h-[clamp(440px,52vh,600px)] bg-brand-primary-deep text-white overflow-hidden flex items-end border-b border-brand-border"
     >
       {/* Background Architectural Image with Subtle Reveal */}
       <div data-services-hero-bg className="absolute inset-0 z-0">

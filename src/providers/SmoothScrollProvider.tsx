@@ -13,13 +13,28 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     // scroll-trigger start points are not stale on slower live connections.
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
+    // Anything else that changes the page height after the triggers were measured
+    // (a language switch, a carousel sizing its cards, a late font) moves every
+    // start point below it; re-measure once the height settles, or reveals near
+    // the bottom can end up beyond the scroll range and never fire.
+    let refreshTimer = 0;
+    const heightWatcher = new ResizeObserver(() => {
+      window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+    });
+    heightWatcher.observe(document.body);
+    const stopWatching = () => {
+      heightWatcher.disconnect();
+      window.clearTimeout(refreshTimer);
+    };
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
     if (prefersReducedMotion) {
       ScrollTrigger.refresh();
-      return;
+      return stopWatching;
     }
 
     const lenis = new Lenis({
@@ -55,6 +70,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     document.addEventListener("click", handleAnchorClick);
 
     return () => {
+      stopWatching();
       document.removeEventListener("click", handleAnchorClick);
       gsap.ticker.remove(updateLenis);
       lenis.destroy();

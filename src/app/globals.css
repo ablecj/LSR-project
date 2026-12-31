@@ -60,6 +60,72 @@ html[lang="ml"] h3 {
   letter-spacing: -0.01em;
 }
 
+/* Malayalam compounds can be wider than a phone column: wrap, never overflow. */
+html[lang="ml"] body {
+  overflow-wrap: anywhere;
+}
+
+/* Malayalam has no capitals; label tracking only splits its conjuncts apart. */
+html[lang="ml"] .uppercase {
+  letter-spacing: normal;
+}
+
+/* Malayalam glyphs run larger than Latin at the same size: step display
+   headings down on phones so whole words fit the column. */
+@media (max-width: 639px) {
+  html[lang="ml"] h1.font-display {
+    font-size: 1.75rem;
+  }
+  html[lang="ml"] h2.font-display {
+    font-size: 1.5rem;
+  }
+  html[lang="ml"] h3.font-display {
+    font-size: 1.25rem;
+  }
+  html[lang="ml"] p.font-display {
+    font-size: 1.125rem;
+  }
+}
+
+/* Entrance-animation targets start hidden so server-rendered text doesn't show,
+   vanish and then animate in once JS loads; GSAP's inline visibility takes over.
+   Skipped without JS. Applies with reduced motion too, because the animations
+   play for everyone (RESPECT_REDUCED_MOTION in src/lib/animations.ts). If JS
+   never runs, the failsafe shows everything after 3s. Nested reveal targets move
+   with the outermost one (as in createSectionReveal), so only that one is hidden. */
+@media (scripting: enabled) {
+  [data-animate="fade-up"]:not([data-animate="fade-up"] *),
+  [data-hero-eyebrow],
+  [data-hero-line],
+  [data-hero-desc],
+  [data-hero-ctas],
+  [data-about-hero-breadcrumb],
+  [data-about-hero-eyebrow],
+  [data-about-hero-title],
+  [data-about-hero-subtitle],
+  [data-services-hero-breadcrumb],
+  [data-services-hero-eyebrow],
+  [data-services-hero-title],
+  [data-services-hero-subtitle],
+  [data-contact-hero-breadcrumb],
+  [data-contact-hero-eyebrow],
+  [data-contact-hero-title],
+  [data-contact-hero-subtitle],
+  [data-detail-hero-breadcrumb],
+  [data-detail-hero-eyebrow],
+  [data-detail-hero-title],
+  [data-detail-hero-meta] {
+    visibility: hidden;
+    animation: entrance-failsafe 0s 3s forwards;
+  }
+}
+
+@keyframes entrance-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+
 /* Refined Navigation Underline */
 .nav-link-underline {
   position: relative;

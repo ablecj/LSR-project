@@ -101,7 +101,7 @@ export function HeroSlider() {
       id="home"
       aria-label="Featured Legal and Relocation Highlights"
       ref={slideContainerRef}
-      className="relative w-full h-[100svh] min-h-[680px] bg-brand-primary-deep text-white overflow-hidden"
+      className="relative w-full grid min-h-[100svh] sm:h-[100svh] sm:min-h-[680px] bg-brand-primary-deep text-white overflow-hidden"
     >
       <Swiper
         modules={[Autoplay, EffectFade, Keyboard, A11y]}
@@ -154,7 +154,7 @@ export function HeroSlider() {
               </div>
 
               {/* Editorial Content Container */}
-              <div className="relative z-10 max-w-editorial mx-auto w-full px-6 lg:px-12 pt-24 pb-16">
+              <div className="relative z-10 max-w-editorial mx-auto w-full px-6 lg:px-12 pt-28 pb-28 sm:pt-24 sm:pb-16">
                 <div className="max-w-3xl">
                   {/* Eyebrow */}
                   <div

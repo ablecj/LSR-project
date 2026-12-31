@@ -156,9 +156,11 @@ export function AboutSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const statsContainerRef = useRef<HTMLDivElement | null>(null);
 
+  // Stats and pillars are keyed by translated labels, so a language change
+  // remounts them: re-run the reveal for the new nodes.
   useEffect(() => {
     createSectionReveal(sectionRef.current);
-  }, []);
+  }, [locale]);
 
   // GSAP Odometer & Roll-Up Animation
   // Runs for everyone, including prefers-reduced-motion users (shorter, no
@@ -237,7 +239,6 @@ export function AboutSection() {
         {/* Top Key Metrics / Odometer Strip (Below Hero Slider, Inside About Section) */}
         <div
           ref={statsContainerRef}
-          data-animate="fade-up"
           className="mb-16 lg:mb-24 pb-12 lg:pb-16 border-b border-brand-border"
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-brand-border">
@@ -250,7 +251,7 @@ export function AboutSection() {
                   data-animate="fade-up"
                   className={`${
                     idx > 0 ? "pt-8 md:pt-0 md:pl-8 lg:pl-12" : ""
-                  } flex flex-col justify-between`}
+                  } flex flex-col`}
                 >
                   <div className="flex items-center gap-2.5 mb-3">
                     <span className="w-2 h-2 bg-brand-secondary inline-block" />
@@ -259,16 +260,23 @@ export function AboutSection() {
                     </span>
                   </div>
 
-                  {/* Odometer Number Display */}
+                  {/* Odometer Number Display.
+                      Lining figures keep every digit on the baseline (Cormorant
+                      defaults to old-style, whose 3/4/5/7/9 drop below it), and
+                      cells taller than the glyphs keep the neighbouring digits of
+                      the reel out of the window; the mask softens the roll. */}
                   <div
-                    className="font-display text-[clamp(2.75rem,4.5vw,4.25rem)] font-semibold text-brand-primary leading-none tracking-tight flex items-baseline select-none mb-3 lining-nums"
+                    className="font-display text-[clamp(2.75rem,4.5vw,4.25rem)] font-semibold text-brand-primary leading-none tracking-tight flex items-baseline select-none mb-3 [font-variant-numeric:lining-nums]"
                     aria-label={`${stat.value}${stat.suffix} ${stat.label}`}
                   >
-                    <div className="inline-flex items-baseline overflow-hidden h-[1.05em] leading-[1.05em]">
+                    <div
+                      aria-hidden="true"
+                      className="inline-flex items-baseline overflow-hidden h-[1.2em] leading-[1.2em] [mask-image:linear-gradient(transparent,#000_18%,#000_82%,transparent)]"
+                    >
                       {digits.map((digit, dIdx) => (
                         <span
                           key={dIdx}
-                          className="relative inline-block overflow-hidden h-[1.05em]"
+                          className="relative inline-block overflow-hidden h-[1.2em]"
                         >
                           <span
                             data-odometer-reel
@@ -278,7 +286,7 @@ export function AboutSection() {
                             {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((num, cellIdx) => (
                               <span
                                 key={cellIdx}
-                                className="h-[1.05em] leading-[1.05em] block text-center"
+                                className="h-[1.2em] leading-[1.2em] block text-center"
                               >
                                 {num}
                               </span>

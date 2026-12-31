@@ -75,7 +75,7 @@ export function ContactHero() {
     <section
       ref={heroRef}
       aria-label={t.contactPage.hero.title}
-      className="relative w-full h-[52vh] min-h-[430px] max-h-[580px] bg-brand-primary-deep text-white overflow-hidden flex items-end border-b border-brand-border"
+      className="relative w-full min-h-[clamp(430px,52vh,580px)] bg-brand-primary-deep text-white overflow-hidden flex items-end border-b border-brand-border"
     >
       {/* Background Architectural Image with Subtle Reveal */}
       <div data-contact-hero-bg className="absolute inset-0 z-0">

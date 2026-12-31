@@ -381,7 +381,7 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
 
   return (
     <article
-      data-service-row
+      data-animate="fade-up"
       className="group relative bg-white border border-brand-border hover:border-brand-primary transition-all duration-500 shadow-subtle"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">

@@ -4027,11 +4027,11 @@ export function ContactFormSection() {
           </div>
 
           {/* Right Column: Editorial Consultation Protocol & Direct Desk Sidebar */}
-          <aside
-            className="lg:col-span-4 lg:sticky lg:top-28 space-y-6"
-            data-animate="fade-up"
-          >
-            <div className="bg-brand-primary-deep text-white p-7 sm:p-8 border border-brand-primary-deep shadow-elevated">
+          <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+            <div
+              data-animate="fade-up"
+              className="bg-brand-primary-deep text-white p-7 sm:p-8 border border-brand-primary-deep shadow-elevated"
+            >
               <div className="inline-flex items-center gap-2.5 mb-3">
                 <span className="w-6 h-[2px] bg-brand-secondary" />
                 <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-brand-secondary">
@@ -4078,9 +4078,9 @@ export function ContactFormSection() {
                     href={`mailto:${BROCHURE_CONTACT_INFO.email}`}
                     className="w-full inline-flex items-center justify-between gap-2 bg-white/10 hover:bg-brand-secondary text-white text-xs font-semibold  tracking-[0.14em] px-4 py-3 border border-white/15 transition-colors duration-300"
                   >
-                    <span className="inline-flex items-center gap-2 truncate">
+                    <span className="inline-flex items-center gap-2 min-w-0">
                       <Mail className="w-3.5 h-3.5 text-brand-secondary shrink-0" />
-                      <span className="truncate">
+                      <span className="break-all">
                         {BROCHURE_CONTACT_INFO.email}
                       </span>
                     </span>
@@ -4105,7 +4105,10 @@ export function ContactFormSection() {
             </div>
 
             {/* Quick Link to Malta Programmes Directory */}
-            <div className="bg-white border border-brand-border p-6 shadow-subtle">
+            <div
+              data-animate="fade-up"
+              className="bg-white border border-brand-border p-6 shadow-subtle"
+            >
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-primary mb-2">
                 {t.servicesPage.collection.sectionLabel}
               </p>

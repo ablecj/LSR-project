@@ -9,12 +9,14 @@ import { useLanguage } from "@/context/LanguageContext";
 import { createSectionReveal } from "@/lib/animations";
 
 export function AboutUsSection() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const sectionRef = useRef<HTMLElement | null>(null);
 
+  // Methodology items are keyed by translated labels, so a language change
+  // remounts them: re-run the reveal for the new nodes.
   useEffect(() => {
     createSectionReveal(sectionRef.current);
-  }, []);
+  }, [locale]);
 
   return (
     <section
@@ -64,11 +66,11 @@ export function AboutUsSection() {
             </p>
 
             {/* Structured Methodology Breakdown */}
-            <div
-              data-animate="fade-up"
-              className="border-t border-brand-border pt-7 mb-8"
-            >
-              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-primary mb-5">
+            <div className="border-t border-brand-border pt-7 mb-8">
+              <h3
+                data-animate="fade-up"
+                className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-primary mb-5"
+              >
                 {t.aboutPage.overview.methodologyHeading}
               </h3>
 
@@ -76,6 +78,7 @@ export function AboutUsSection() {
                 {t.aboutPage.overview.methodologyItems.map((item) => (
                   <div
                     key={item.label}
+                    data-animate="fade-up"
                     className="flex items-start gap-3.5 bg-brand-surface-muted border border-brand-border p-4"
                   >
                     <CheckCircle2 className="w-4 h-4 text-brand-secondary shrink-0 mt-0.5" />

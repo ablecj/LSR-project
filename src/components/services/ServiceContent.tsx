@@ -1977,8 +1977,6 @@
 import React, { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   CheckCircle2,
   ArrowUpRight,
@@ -2009,15 +2007,8 @@ import type {
 } from "@/data/services";
 
 import { useLanguage } from "@/context/LanguageContext";
-import {
-  createSectionReveal,
-  prefersReducedMotion,
-} from "@/lib/animations";
+import { createSectionReveal } from "@/lib/animations";
 import { buildServiceInquiryHref } from "@/lib/contactSubmission";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 const PROFILE_ICON_MAP: Record<
   ServiceEligibleProfile["iconKey"],
@@ -2047,38 +2038,11 @@ export function ServiceContent({ service }: ServiceContentProps) {
   const isCitizenshipByMerit =
     service.slug?.trim().toLowerCase() === "citizenship-by-merit";
 
+  // Labels, headings, paragraphs and every card reveal on their own as they
+  // reach the viewport; long programme pages would otherwise show whole blocks
+  // already settled by the time the reader scrolls to them.
   useEffect(() => {
-    const container = sectionRef.current;
-
-    if (!container) return;
-
-    createSectionReveal(container);
-
-    if (prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      const blocks = container.querySelectorAll("[data-detail-block]");
-
-      blocks.forEach((block) => {
-        gsap.fromTo(
-          block,
-          { y: 32, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.85,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: block,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-      });
-    }, container);
-
-    return () => ctx.revert();
+    createSectionReveal(sectionRef.current);
   }, [locale, service.slug]);
 
   const hasIntroHeader = Boolean(service.officialName);
@@ -2105,7 +2069,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
             {/* 1. Editorial Introduction Header & Programme Summary */}
             {hasIntroHeader && (
               <div
-                data-detail-block
+                data-animate="fade-up"
                 className="bg-brand-surface-muted border border-brand-border p-7 sm:p-10 shadow-subtle"
               >
                 <div
@@ -2143,11 +2107,11 @@ export function ServiceContent({ service }: ServiceContentProps) {
 
             {/* 2. Programme Overview */}
             {service.overview && (
-              <div
-                data-detail-block
-                className="border-t border-brand-border pt-12"
-              >
-                <div className="inline-flex items-center gap-3 mb-4">
+              <div className="border-t border-brand-border pt-12">
+                <div
+                  data-animate="fade-up"
+                  className="inline-flex items-center gap-3 mb-4"
+                >
                   <span className="w-8 h-[2px] bg-brand-secondary" />
 
                   <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
@@ -2157,13 +2121,19 @@ export function ServiceContent({ service }: ServiceContentProps) {
                   </span>
                 </div>
 
-                <h2 className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-5">
+                <h2
+                  data-animate="fade-up"
+                  className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-5"
+                >
                   {service.overviewHeadline
                     ? service.overviewHeadline[locale]
                     : t.servicesPage.detail.overviewHeadline}
                 </h2>
 
-                <p className="text-base sm:text-lg text-brand-slate leading-relaxed">
+                <p
+                  data-animate="fade-up"
+                  className="text-base sm:text-lg text-brand-slate leading-relaxed"
+                >
                   {service.overview[locale]}
                 </p>
               </div>
@@ -2173,11 +2143,11 @@ export function ServiceContent({ service }: ServiceContentProps) {
             {!isCitizenshipByMerit &&
               service.highlights &&
               service.highlights.length > 0 && (
-                <div
-                  data-detail-block
-                  className="border-t border-brand-border pt-12"
-                >
-                  <div className="inline-flex items-center gap-3 mb-4">
+                <div className="border-t border-brand-border pt-12">
+                  <div
+                    data-animate="fade-up"
+                    className="inline-flex items-center gap-3 mb-4"
+                  >
                     <span className="w-8 h-[2px] bg-brand-secondary" />
 
                     <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
@@ -2185,7 +2155,10 @@ export function ServiceContent({ service }: ServiceContentProps) {
                     </span>
                   </div>
 
-                  <h2 className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-8">
+                  <h2
+                    data-animate="fade-up"
+                    className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-8"
+                  >
                     {t.servicesPage.detail.highlightsHeadline}
                   </h2>
 
@@ -2193,6 +2166,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
                     {service.highlights.map((item, idx) => (
                       <div
                         key={`${service.slug}-highlight-${idx}`}
+                        data-animate="fade-up"
                         className="bg-brand-surface-muted border border-brand-border p-6 flex flex-col justify-between"
                       >
                         <div className="flex items-center justify-between pb-3 mb-4 border-b border-brand-border">
@@ -2216,11 +2190,11 @@ export function ServiceContent({ service }: ServiceContentProps) {
 
             {/* 4. Eligibility, Tax Benefits & Programme Conditions */}
             {hasEligibilityOrConditions && (
-              <div
-                data-detail-block
-                className="border-t border-brand-border pt-12"
-              >
-                <div className="inline-flex items-center gap-3 mb-4">
+              <div className="border-t border-brand-border pt-12">
+                <div
+                  data-animate="fade-up"
+                  className="inline-flex items-center gap-3 mb-4"
+                >
                   <span className="w-8 h-[2px] bg-brand-secondary" />
 
                   <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
@@ -2230,7 +2204,10 @@ export function ServiceContent({ service }: ServiceContentProps) {
                   </span>
                 </div>
 
-                <h2 className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-8">
+                <h2
+                  data-animate="fade-up"
+                  className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-8"
+                >
                   {service.eligibilityHeadline
                     ? service.eligibilityHeadline[locale]
                     : t.servicesPage.detail.eligibilityHeadline}
@@ -2240,6 +2217,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
                   {/* Eligibility Column */}
                   {service.eligibility && service.eligibility.length > 0 && (
                     <div
+                      data-animate="fade-up"
                       className={`bg-white border border-brand-border p-6 sm:p-8 shadow-subtle ${
                         isSingleEligibilityCard ? "md:col-span-2" : ""
                       }`}
@@ -2278,7 +2256,10 @@ export function ServiceContent({ service }: ServiceContentProps) {
 
                   {/* Tax Benefits Column */}
                   {service.taxBenefits && service.taxBenefits.length > 0 && (
-                    <div className="bg-brand-primary-deep text-white border border-brand-primary-deep p-6 sm:p-8 shadow-subtle">
+                    <div
+                      data-animate="fade-up"
+                      className="bg-brand-primary-deep text-white border border-brand-primary-deep p-6 sm:p-8 shadow-subtle"
+                    >
                       <div className="flex items-center gap-3 pb-4 mb-5 border-b border-white/15">
                         <div className="w-9 h-9 bg-white/10 text-brand-secondary flex items-center justify-center shrink-0">
                           <Landmark className="w-4 h-4" />
@@ -2308,6 +2289,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
                   {/* Programme Conditions / Obligations Column */}
                   {service.conditions && service.conditions.length > 0 && (
                     <div
+                      data-animate="fade-up"
                       className={`bg-brand-surface-muted border border-brand-border p-6 sm:p-8 shadow-subtle ${
                         service.taxBenefits ? "md:col-span-2" : ""
                       }`}
@@ -2348,11 +2330,11 @@ export function ServiceContent({ service }: ServiceContentProps) {
             {/* Application Stages (Full Stage Number, Stage Label, Title & Description) */}
             {service.applicationStages &&
               service.applicationStages.length > 0 && (
-                <div
-                  data-detail-block
-                  className="border-t border-brand-border pt-12"
-                >
-                  <div className="inline-flex items-center gap-3 mb-4">
+                <div className="border-t border-brand-border pt-12">
+                  <div
+                    data-animate="fade-up"
+                    className="inline-flex items-center gap-3 mb-4"
+                  >
                     <span className="w-8 h-[2px] bg-brand-secondary" />
 
                     <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
@@ -2364,7 +2346,10 @@ export function ServiceContent({ service }: ServiceContentProps) {
                     </span>
                   </div>
 
-                  <h2 className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-6">
+                  <h2
+                    data-animate="fade-up"
+                    className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-6"
+                  >
                     {service.stagesHeadline
                       ? service.stagesHeadline[locale]
                       : locale === "ml"
@@ -2373,7 +2358,10 @@ export function ServiceContent({ service }: ServiceContentProps) {
                   </h2>
 
                   {service.stagesIntro && (
-                    <p className="text-base sm:text-lg text-brand-slate leading-relaxed mb-8">
+                    <p
+                      data-animate="fade-up"
+                      className="text-base sm:text-lg text-brand-slate leading-relaxed mb-8"
+                    >
                       {service.stagesIntro[locale]}
                     </p>
                   )}
@@ -2382,6 +2370,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
                     {service.applicationStages.map((stageItem) => (
                       <div
                         key={`${stageItem.stepNumber}-${stageItem.stage.en}`}
+                        data-animate="fade-up"
                         className="bg-brand-surface-muted border border-brand-border p-6 sm:p-7 flex flex-col sm:flex-row sm:items-start gap-5"
                       >
                         <div className="w-12 h-12 bg-brand-primary-deep text-white font-mono text-sm font-semibold flex items-center justify-center shrink-0">
@@ -2409,11 +2398,11 @@ export function ServiceContent({ service }: ServiceContentProps) {
 
             {/* 5. Process / Why Choose Malta / Financial Requirements */}
             {service.process && service.process.length > 0 && (
-              <div
-                data-detail-block
-                className="border-t border-brand-border pt-12"
-              >
-                <div className="inline-flex items-center gap-3 mb-4">
+              <div className="border-t border-brand-border pt-12">
+                <div
+                  data-animate="fade-up"
+                  className="inline-flex items-center gap-3 mb-4"
+                >
                   <span className="w-8 h-[2px] bg-brand-secondary" />
 
                   <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
@@ -2423,14 +2412,20 @@ export function ServiceContent({ service }: ServiceContentProps) {
                   </span>
                 </div>
 
-                <h2 className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-6">
+                <h2
+                  data-animate="fade-up"
+                  className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-6"
+                >
                   {service.processHeadline
                     ? service.processHeadline[locale]
                     : t.servicesPage.detail.processHeadline}
                 </h2>
 
                 {service.processIntro && (
-                  <p className="text-base sm:text-lg text-brand-slate leading-relaxed mb-8">
+                  <p
+                    data-animate="fade-up"
+                    className="text-base sm:text-lg text-brand-slate leading-relaxed mb-8"
+                  >
                     {service.processIntro[locale]}
                   </p>
                 )}
@@ -2439,6 +2434,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
                   {service.process.map((step) => (
                     <div
                       key={step.stepNumber}
+                      data-animate="fade-up"
                       className="bg-brand-surface-muted border border-brand-border p-6 sm:p-7 flex flex-col sm:flex-row sm:items-start gap-5"
                     >
                       <div className="w-12 h-12 bg-brand-primary-deep text-white font-mono text-sm font-semibold flex items-center justify-center shrink-0">
@@ -2462,11 +2458,11 @@ export function ServiceContent({ service }: ServiceContentProps) {
 
             {/* 6. Eligible Candidate Profiles */}
             {service.eligibleProfiles && service.eligibleProfiles.length > 0 && (
-              <div
-                data-detail-block
-                className="border-t border-brand-border pt-12"
-              >
-                <div className="inline-flex items-center gap-3 mb-4">
+              <div className="border-t border-brand-border pt-12">
+                <div
+                  data-animate="fade-up"
+                  className="inline-flex items-center gap-3 mb-4"
+                >
                   <span className="w-8 h-[2px] bg-brand-secondary" />
 
                   <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
@@ -2476,7 +2472,10 @@ export function ServiceContent({ service }: ServiceContentProps) {
                   </span>
                 </div>
 
-                <h2 className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-8">
+                <h2
+                  data-animate="fade-up"
+                  className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-8"
+                >
                   {service.profilesHeadline
                     ? service.profilesHeadline[locale]
                     : t.servicesPage.detail.profilesHeadline}
@@ -2490,6 +2489,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
                     return (
                       <div
                         key={profile.id}
+                        data-animate="fade-up"
                         className="bg-brand-primary text-white p-5 flex flex-col items-start justify-between border border-brand-primary-dark hover:bg-brand-secondary transition-colors duration-300"
                       >
                         <IconComponent className="w-6 h-6 text-brand-secondary-light mb-4" />
@@ -2505,11 +2505,11 @@ export function ServiceContent({ service }: ServiceContentProps) {
             )}
 
             {/* 7. Relevant Supporting Visual Content */}
-            <div
-              data-detail-block
-              className="border-t border-brand-border pt-12"
-            >
-              <div className="bg-brand-surface-muted border border-brand-border p-4 sm:p-6">
+            <div className="border-t border-brand-border pt-12">
+              <div
+                data-animate="fade-up"
+                className="bg-brand-surface-muted border border-brand-border p-4 sm:p-6"
+              >
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-brand-primary-deep">
                   <Image
                     src={service.secondaryImage || service.image}
@@ -2532,11 +2532,11 @@ export function ServiceContent({ service }: ServiceContentProps) {
 
             {/* 8. FAQ Section */}
             {service.faq && service.faq.length > 0 && (
-              <div
-                data-detail-block
-                className="border-t border-brand-border pt-12"
-              >
-                <div className="inline-flex items-center gap-3 mb-4">
+              <div className="border-t border-brand-border pt-12">
+                <div
+                  data-animate="fade-up"
+                  className="inline-flex items-center gap-3 mb-4"
+                >
                   <span className="w-8 h-[2px] bg-brand-secondary" />
 
                   <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-primary">
@@ -2544,7 +2544,10 @@ export function ServiceContent({ service }: ServiceContentProps) {
                   </span>
                 </div>
 
-                <h2 className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-8">
+                <h2
+                  data-animate="fade-up"
+                  className="font-display text-[clamp(1.85rem,3vw,2.6rem)] text-brand-ink leading-[1.16] tracking-tight mb-8"
+                >
                   {t.servicesPage.detail.faqHeadline}
                 </h2>
 
@@ -2555,6 +2558,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
                     return (
                       <div
                         key={faqItem.question.en}
+                        data-animate="fade-up"
                         className="border border-brand-border bg-brand-surface-muted"
                       >
                         <button
@@ -2590,7 +2594,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
           {/* Right Column: Sticky Consultation & Programme Switcher Sidebar */}
           <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
             {/* Primary Consultation Card */}
-            <div data-detail-block className="bg-brand-primary-deep text-white p-7 sm:p-8 border border-brand-primary-deep shadow-elevated">
+            <div data-animate="fade-up" className="bg-brand-primary-deep text-white p-7 sm:p-8 border border-brand-primary-deep shadow-elevated">
               <h3 className="font-display text-2xl text-white leading-snug mb-3">
                 {t.servicesPage.detail.sidebarCardTitle}
               </h3>
@@ -2647,7 +2651,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
             </div>
 
             {/* Quick Programme Directory Index */}
-            <div data-detail-block className="bg-brand-surface-muted border border-brand-border p-6">
+            <div data-animate="fade-up" className="bg-brand-surface-muted border border-brand-border p-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-primary mb-4">
                 {t.servicesPage.collection.sectionLabel}
               </p>
@@ -2667,7 +2671,7 @@ export function ServiceContent({ service }: ServiceContentProps) {
                             : "bg-white border-brand-border text-brand-ink hover:border-brand-primary"
                         }`}
                       >
-                        <span className="truncate">{item.title[locale]}</span>
+                        <span className="min-w-0">{item.title[locale]}</span>
 
                         <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-brand-secondary" />
                       </Link>

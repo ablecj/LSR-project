@@ -24,8 +24,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-display)", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        // Latin fonts first; Malayalam glyphs fall through to Noto Sans Malayalam
+        // instead of whatever system font the device has.
+        display: ["var(--font-display)", "var(--font-malayalam)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "var(--font-malayalam)", "system-ui", "sans-serif"],
         malayalam: ["var(--font-malayalam)", "var(--font-sans)", "sans-serif"],
       },
       maxWidth: {
